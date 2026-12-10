@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import clinicianPortrait from '../assets/demo/clinician.png';
+import ConsultationButton from './ConsultationButton.astro';
+
+const stats = [
+  { label: 'Professional Experience', value: 10, suffix: '+ Years' },
+  { label: 'Client Satisfaction Rate', value: 95, suffix: '%' },
+  { label: 'Happy clients treated', value: 5000, suffix: '+' },
+  { label: 'Successful Laser Sessions', value: 1000, suffix: '+' },
+];
+const numberFormat = new Intl.NumberFormat('en-IN');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div data-hero-intro>
+      <h1 id="hero-title">Skin, Hair &amp; Laser Treatments</h1>
+      <p class="hero-description">Discuss acne, pigmentation, hair loss, and laser hair reduction in a dermatology consultation. Explore the options for your skin or hair and learn what to expect from a treatment plan.</p>
+      <ConsultationButton />
+      <dl class="hero-stats" data-hero-stats>
+        {stats.map(({ label, value, suffix }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              <span class="stat-value">{numberFormat.format(value)}{suffix}</span>
+              <span class="stat-counter" aria-hidden="true" data-value={value} data-suffix={suffix}></span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+
+  <figure class="hero-media">
+    <Image
+      src={clinicianPortrait}
+      alt="Illustrative portrait of a clinician in a consultation room"
+      format="webp"
+      widths={[420, 700, 1086]}
+      sizes="(max-width: 43rem) 92vw, (max-width: 82rem) 48vw, 39rem"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
+</section>
+

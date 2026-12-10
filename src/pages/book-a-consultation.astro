@@ -1,0 +1,276 @@
+---
+import { Image } from 'astro:assets';
+import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
+import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
+import Location01Icon from '@hugeicons/core-free-icons/Location01Icon';
+import Video01Icon from '@hugeicons/core-free-icons/Video01Icon';
+import consultationPhoto from '../assets/demo/consultation.png';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import HugeIcon from '../components/HugeIcon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Book a Consultation | Merfin Clinic"
+  description="Choose an online or in-clinic dermatology consultation and your preferred appointment date and time."
+>
+  <Header homePrefix="/" />
+  <main id="main" class="site-shell consultation-page">
+    <div class="booking-intro" data-hero-intro>
+      <h1>Book a consultation</h1>
+      <p>Discuss your skin or hair concerns with a dermatologist. Choose an online or in-clinic visit and tell us when works for you.</p>
+      <Image
+        src={consultationPhoto}
+        alt=""
+        format="webp"
+        widths={[480, 720, 1080]}
+        sizes="(max-width: 44rem) 92vw, (max-width: 82rem) 44vw, 34rem"
+      />
+    </div>
+
+    <section id="consultation-form" class="booking-card" aria-label="Consultation request">
+      <form id="booking-form" method="post" aria-labelledby="booking-title">
+        <h2 id="booking-title">Consultation details</h2>
+
+        <fieldset class="visit-type">
+          <legend>How would you like to meet?</legend>
+          <div class="visit-options">
+            <label class="visit-option">
+              <HugeIcon icon={Location01Icon} />
+              <span>In clinic</span>
+              <input type="radio" name="format" value="In clinic" checked />
+            </label>
+            <label class="visit-option">
+              <HugeIcon icon={Video01Icon} />
+              <span>Online</span>
+              <input type="radio" name="format" value="Online" />
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="booking-fields">
+          <label class="booking-field">
+            <span>Preferred date</span>
+            <input name="date" type="date" required />
+          </label>
+          <label class="booking-field">
+            <span>Preferred time</span>
+            <select name="time">
+              <option value="Any time">Any time</option>
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+            </select>
+          </label>
+          <label class="booking-field">
+            <span>Full name</span>
+            <input name="name" type="text" autocomplete="name" required />
+          </label>
+          <label class="booking-field">
+            <span>Phone number</span>
+            <input name="phone" type="tel" autocomplete="tel" required />
+          </label>
+        </div>
+
+        <button class="button review-button" type="submit" disabled>
+          Review request
+          <HugeIcon icon={ArrowRight01Icon} size={18} />
+        </button>
+      </form>
+
+      <div id="booking-review" hidden>
+        <h2 tabindex="-1">Review your request</h2>
+        <p>Check your preferred appointment and contact details. Your details stay on this page.</p>
+        <dl>
+          <div><dt>Consultation type</dt><dd data-summary="format"></dd></div>
+          <div><dt>Preferred date</dt><dd data-summary="date"></dd></div>
+          <div><dt>Preferred time</dt><dd data-summary="time"></dd></div>
+          <div><dt>Full name</dt><dd data-summary="name"></dd></div>
+          <div><dt>Phone number</dt><dd data-summary="phone"></dd></div>
+        </dl>
+        <button class="button button-outline edit-button" type="button">
+          <HugeIcon icon={ArrowLeft01Icon} size={18} />
+          Edit details
+        </button>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#booking-form');
+  const dateField = form?.querySelector<HTMLInputElement>('input[type="date"]');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const review = document.querySelector<HTMLElement>('#booking-review');
+
+  if (form && dateField && submit && review) {
+    const today = new Date();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    dateField.min = `${today.getFullYear()}-${month}-${day}`;
+
+    const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long', timeZone: 'UTC' });
+    const summary = review.querySelectorAll<HTMLElement>('[data-summary]');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const date = dateField.valueAsDate;
+      if (date) data.set('date', dateFormat.format(date));
+
+      for (const field of summary) {
+        field.textContent = String(data.get(field.dataset.summary ?? '') ?? '');
+      }
+
+      form.hidden = true;
+      review.hidden = false;
+      review.querySelector('h2')?.focus();
+    });
+
+    review.querySelector('.edit-button')?.addEventListener('click', () => {
+      review.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('input:checked')?.focus();
+    });
+
+    submit.disabled = false;
+  }
+</script>
+
+<style>
+  .consultation-page {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    align-items: start;
+    gap: clamp(1.75rem, 4vw, 4rem);
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  h1 {
+    max-width: 13ch;
+    font-size: clamp(2.55rem, 5vw, 4.8rem);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+  }
+
+  p {
+    margin-top: .85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .booking-intro p { max-width: 43ch; font-size: 1.1rem; }
+
+  .booking-intro img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin-top: 1.5rem;
+    border-radius: var(--radius);
+    object-fit: cover;
+    object-position: center 40%;
+    background: var(--surface);
+  }
+
+  .booking-card {
+    padding: clamp(1.1rem, 3vw, 2.3rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--surface-shadow);
+  }
+
+  .booking-card h2 {
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+  }
+
+  .visit-type { min-width: 0; margin: 1.5rem 0; padding: 0; border: 0; }
+  .visit-type legend { margin-bottom: .5rem; padding: 0; font-weight: 650; }
+
+  .visit-options, .booking-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+
+  .visit-option {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 3.5rem;
+    padding: .55rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    background: var(--paper);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .visit-option:has(:checked) { border-color: var(--action-border); background: var(--accent-soft); }
+  .visit-option :global(svg) { flex: none; color: var(--accent-strong); }
+  .visit-option input { flex: none; margin: 0 0 0 auto; accent-color: var(--accent-strong); }
+
+  .booking-field { display: grid; gap: .35rem; min-width: 0; font-weight: 650; }
+
+  .booking-field input, .booking-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: .5rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    color: var(--ink);
+    background: var(--paper);
+    font: inherit;
+    font-weight: 400;
+  }
+
+  .booking-field input:focus, .booking-field select:focus {
+    border-color: var(--accent-strong);
+    outline: none;
+    background: var(--surface);
+  }
+
+  @media (forced-colors: active) {
+    .booking-field input:focus, .booking-field select:focus { outline: 1px solid Highlight; outline-offset: 0; }
+  }
+
+  .review-button, .edit-button {
+    gap: .6rem;
+    margin-top: 1.4rem;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .review-button { color: #fff; background: var(--accent-strong); }
+  .review-button:hover { background: var(--ink); }
+  .review-button:disabled { opacity: .55; cursor: default; }
+
+  dl { margin: 1.25rem 0 0; }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    padding-block: .7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+
+  @media (max-width: 44rem) {
+    .consultation-page { grid-template-columns: minmax(0, 1fr); }
+    h1 { max-width: none; }
+    .booking-intro img { display: none; }
+  }
+
+  @media (max-width: 25rem) {
+    .booking-fields { grid-template-columns: minmax(0, 1fr); }
+    .visit-option { padding-inline: .5rem; }
+  }
+</style>

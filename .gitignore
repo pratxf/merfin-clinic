@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
+
+# Unused images retained locally from the original site and design references.
+src/assets/doctor-corridor.png
+src/assets/reference/
+public/images/hero-portrait.webp
+public/images/hair-care.webp
+

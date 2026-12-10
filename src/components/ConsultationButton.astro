@@ -1,0 +1,19 @@
+---
+import ArrowUpRight01Icon from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
+import HugeIcon from './HugeIcon.astro';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const bookingPath = '/book-a-consultation/';
+const isBookingPage = Astro.url.pathname === bookingPath || `${Astro.url.pathname}/` === bookingPath;
+---
+
+<a class:list={['button', 'consultation-button', compact ? 'header-book' : 'hero-book']} href={isBookingPage ? '#consultation-form' : bookingPath}>
+  <span class="consultation-button-label">Book a consultation</span>
+  <span class="consultation-button-icon">
+    <HugeIcon icon={ArrowUpRight01Icon} size={compact ? 16 : 20} />
+  </span>
+</a>

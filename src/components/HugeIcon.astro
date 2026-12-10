@@ -1,0 +1,16 @@
+---
+import type { IconSvgObject } from '@hugeicons/core-free-icons/types';
+
+interface Props {
+  icon: IconSvgObject;
+  size?: number;
+}
+
+const { icon, size = 20 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+  {icon.map(([Tag, { key: _key, strokeLinecap, strokeLinejoin, strokeWidth, ...attributes }]) => (
+    <Tag {...attributes} stroke-linecap={strokeLinecap} stroke-linejoin={strokeLinejoin} stroke-width={strokeWidth} />
+  ))}
+</svg>

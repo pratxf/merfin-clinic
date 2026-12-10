@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
+import BeforeAfter from './BeforeAfter.astro';
+import HugeIcon from './HugeIcon.astro';
+import acneBefore from '../assets/treatments/acne-before.png';
+import acneAfter from '../assets/treatments/acne-after.png';
+import darkCircleComparison from '../assets/treatments/dark-circle-comparison.png';
+import duetRf from '../assets/treatments/duet-rf.png';
+import laserHairRemoval from '../assets/treatments/laser-hair-removal.png';
+import prpBefore from '../assets/treatments/prp-before.png';
+import prpAfter from '../assets/treatments/prp-after.png';
+
+const featuredTreatments = [
+  {
+    id: 'skin-tightening',
+    title: 'Skin Tightening (DUET RF)',
+    image: duetRf,
+    alt: 'Front-facing portrait in warm studio light',
+  },
+  {
+    id: 'laser-hair-removal',
+    title: 'Laser Hair Removal',
+    image: laserHairRemoval,
+    alt: 'A woman’s lower legs resting on cream fabric',
+  },
+];
+---
+
+<section id="treatments" aria-label="Treatments">
+  <article id="acne-pigmentation" class="treatment-detail" aria-labelledby="treatments-title">
+    <div class="treatment-copy">
+      <h2 id="treatments-title">Acne &amp; Pigmentation Treatment</h2>
+      <p>Discuss active breakouts, post-acne marks, dark spots, or uneven skin tone. Your visit starts with a review of your skin and the concerns you want to address.</p>
+    </div>
+    <BeforeAfter
+      before={acneBefore}
+      after={acneAfter}
+      beforeAlt="Before illustration showing visible breakouts and dark marks on the cheeks"
+      afterAlt="After illustration showing fewer visible marks and more even-looking skin"
+      label="Compare the before and after acne and pigmentation images"
+    />
+  </article>
+
+  <div class="treatment-pair">
+    {featuredTreatments.map(({ id, title, image, alt }) => (
+      <article id={id} class="treatment-card">
+        <Image
+          src={image}
+          alt={alt}
+          format="webp"
+          widths={[400, 640, 1000]}
+          sizes="(max-width: 32rem) 92vw, (max-width: 82rem) 45vw, 37rem"
+          loading="lazy"
+        />
+        <h2>{title}</h2>
+      </article>
+    ))}
+  </div>
+
+  <article id="hair-prp" class="treatment-detail" aria-labelledby="hair-prp-title">
+    <div class="treatment-copy">
+      <h2 id="hair-prp-title">PRP Hair Treatment</h2>
+      <p>If you’re noticing thinning or increased shedding, a hair and scalp consultation can help you explore whether platelet-rich plasma (PRP) is an option for you.</p>
+    </div>
+    <BeforeAfter
+      before={prpBefore}
+      after={prpAfter}
+      beforeAlt="Before illustration showing thinning hair at the crown"
+      afterAlt="After illustration showing fuller-looking hair at the crown"
+      label="Compare the before and after hair PRP images"
+    />
+  </article>
+
+  <article id="dark-circles" class="treatment-detail wide-media-treatment" aria-labelledby="dark-circles-title">
+    <div class="treatment-copy">
+      <h2 id="dark-circles-title">Dark Circle Treatment</h2>
+      <p>An under-eye consultation can help you understand what may be contributing to dark circles and discuss treatments that may suit your skin.</p>
+    </div>
+    <figure class="treatment-photo">
+      <Image
+        src={darkCircleComparison}
+        alt="Side-by-side illustration of darker under-eye circles on the left and lighter-looking under-eye skin on the right"
+        format="webp"
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 43rem) 92vw, (max-width: 52rem) 44vw, (max-width: 82rem) 54vw, 45rem"
+        loading="lazy"
+      />
+    </figure>
+  </article>
+
+  <div class="treatment-actions">
+    <a class="button button-outline" href="/treatments/">
+      View more treatments
+      <HugeIcon icon={ArrowRight01Icon} size={18} />
+    </a>
+  </div>
+</section>
+
+<style>
+  section { margin-top: clamp(3rem, 6.2vw, 5.5rem); }
+
+  .treatment-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    align-items: start;
+    gap: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .treatment-pair + .treatment-detail,
+  .treatment-detail + .treatment-detail {
+    margin-top: clamp(3rem, 6vw, 5.25rem);
+  }
+
+  .wide-media-treatment { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+
+  .treatment-photo :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .treatment-copy { padding-top: clamp(.5rem, 3vw, 2rem); }
+
+  .treatment-copy h2 {
+    max-width: 17ch;
+    font-size: clamp(2.15rem, 3.75vw, 3.35rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+  }
+
+  p {
+    max-width: 46ch;
+    margin-top: .75rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .treatment-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.9rem, 2.5vw, 1.5rem);
+    margin-top: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .treatment-card {
+    position: relative;
+    display: grid;
+    align-items: end;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius);
+    background: var(--surface-accent);
+  }
+
+  .treatment-card :global(img) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 47%;
+  }
+
+  #laser-hair-removal :global(img) { object-position: center 62%; }
+
+  .treatment-card h2 {
+    width: fit-content;
+    margin: .85rem;
+    padding: .55rem .9rem;
+    border: 1px solid var(--overlay-border);
+    border-radius: .75rem;
+    color: #fff;
+    background: var(--overlay);
+    backdrop-filter: var(--overlay-blur);
+    box-shadow: var(--surface-shadow);
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    font-weight: 550;
+    line-height: 1.15;
+  }
+
+  .treatment-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .treatment-actions .button { gap: .65rem; }
+
+  @media (max-width: 52rem) {
+    .treatment-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 43rem) {
+    .treatment-detail { grid-template-columns: minmax(0, 1fr); }
+    .treatment-copy { padding-top: 0; }
+    .treatment-detail > :global(.comparison) { width: min(92%, 25rem); }
+  }
+
+  @media (max-width: 32rem) {
+    .treatment-pair { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

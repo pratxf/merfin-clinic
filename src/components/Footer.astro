@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import ArrowUpRight01Icon from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
+import Calendar03Icon from '@hugeicons/core-free-icons/Calendar03Icon';
+import CallIcon from '@hugeicons/core-free-icons/CallIcon';
+import Location01Icon from '@hugeicons/core-free-icons/Location01Icon';
+import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';
+import merfinMark from '../assets/merfin-mark.png';
+import HugeIcon from './HugeIcon.astro';
+
+const homePrefix = Astro.url.pathname === '/' ? '' : '/';
+const placeholderLocation = 'Mumbai, Maharashtra';
+const mapQuery = new URLSearchParams({ q: placeholderLocation, z: '12', output: 'embed' });
+const locationQuery = new URLSearchParams({ api: '1', query: placeholderLocation });
+---
+
+<footer id="contact" class="site-footer" aria-labelledby="footer-title">
+  <div class="site-shell footer-layout">
+    <div class="footer-details">
+      <h2 id="footer-title">
+        <a class="footer-brand" href={homePrefix || '#top'}>
+          <Image src={merfinMark} alt="" format="webp" width={128} height={128} />
+          <span>Merfin Clinic</span>
+        </a>
+      </h2>
+
+      <address class="footer-contact">
+        <div>
+          <HugeIcon icon={Location01Icon} size={18} />
+          <span>{placeholderLocation}</span>
+        </div>
+        <div>
+          <HugeIcon icon={CallIcon} size={18} />
+          <span>+91 00000 00000</span>
+        </div>
+        <div>
+          <HugeIcon icon={Mail01Icon} size={18} />
+          <span>hello@merfin.example</span>
+        </div>
+        <div>
+          <HugeIcon icon={Calendar03Icon} size={18} />
+          <span>Monday–Saturday, 10 am–6 pm</span>
+        </div>
+      </address>
+
+      <a class="button footer-directions" href={`https://www.google.com/maps/search/?${locationQuery}`}>
+        View on Google Maps
+        <HugeIcon icon={ArrowUpRight01Icon} size={16} />
+      </a>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href={homePrefix || '#top'}>Home</a></li>
+        <li><a href={`${homePrefix}#treatments`}>Treatments</a></li>
+        <li><a href={`${homePrefix}#about`}>About</a></li>
+      </ul>
+    </nav>
+
+    <iframe
+      class="footer-map"
+      title={`Google Maps view of ${placeholderLocation}`}
+      src={`https://maps.google.com/maps?${mapQuery}`}
+      loading="lazy"
+      allowfullscreen
+    ></iframe>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    background: #152c43;
+    color: var(--paper);
+  }
+
+  .footer-layout {
+    --footer-mark-size: clamp(2.7rem, 4vw, 3.3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(7rem, .42fr) minmax(0, 1.2fr);
+    gap: clamp(1.4rem, 3.2vw, 3rem);
+    padding-block: clamp(1.65rem, 4vw, 3.5rem);
+  }
+
+  .footer-details { min-width: 0; }
+
+  .site-footer h2 {
+    font-size: clamp(1.65rem, 2.7vw, 2.65rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    border-radius: .65rem;
+  }
+
+  .footer-brand img {
+    flex: none;
+    width: var(--footer-mark-size);
+    height: auto;
+    padding: .24rem;
+    border-radius: .65rem;
+    background: var(--accent-soft);
+  }
+
+  .footer-contact {
+    display: grid;
+    gap: .65rem;
+    margin-top: 1.35rem;
+    color: #e8f2fb;
+    font-style: normal;
+    line-height: 1.45;
+  }
+
+  .footer-contact > div {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+  }
+
+  .footer-contact span { overflow-wrap: anywhere; }
+  .footer-contact :global(svg) { flex: none; margin-top: .12rem; color: var(--accent); }
+
+  .footer-directions {
+    gap: .65rem;
+    margin-top: 1.35rem;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .footer-directions:hover { background: var(--accent); }
+  .site-footer :focus-visible { outline-color: var(--accent); }
+
+  .footer-nav h3 {
+    display: flex;
+    align-items: center;
+    min-height: var(--footer-mark-size);
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  .footer-nav ul { display: flex; flex-direction: column; gap: .25rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .footer-nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+  .footer-map {
+    display: block;
+    justify-self: end;
+    align-self: start;
+    width: min(100%, 21rem);
+    height: auto;
+    aspect-ratio: 1;
+    border: 1px solid var(--overlay-border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+
+  @media (max-width: 52rem) {
+    .footer-layout { grid-template-columns: minmax(0, 1fr) minmax(7rem, .45fr); }
+    .footer-map { grid-column: 1 / -1; justify-self: start; }
+  }
+
+  @media (max-width: 36rem) {
+    .footer-layout { grid-template-columns: minmax(0, 1fr); }
+    .footer-nav h3 { min-height: 0; }
+    .footer-nav ul { flex-direction: row; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .3rem; }
+  }
+</style>
+

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Treatments from '../components/Treatments.astro';
+import WhyChoose from '../components/WhyChoose.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Merfin Clinic | Skin, Hair & Laser Treatments"
+  description="Explore dermatology consultations and treatment options for skin and hair concerns, including acne, pigmentation, and hair loss."
+>
+  <Header />
+  <div class="site-shell">
+    <main id="main">
+      <Hero />
+      <Treatments />
+      <WhyChoose />
+    </main>
+  </div>
+  <Footer />
+</BaseLayout>
+
